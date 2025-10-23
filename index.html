@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms & Conditions — NLeap Games</title>
+  <meta name="description" content="Terms & Conditions (Terms of Service) for Android games published by NLeap Games (India, Gujarat)." />
+  <meta name="theme-color" content="#0D0D0D" />
+
+  <!-- Type system: Space Grotesk (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================
+       Design tokens
+       ============================= */
+    :root{
+      /* Base */
+      --bg: #0D0D0D;               /* page background */
+      --surface: rgba(255,255,255,0.10); /* translucent white (glassy) */
+      --surface-2: rgba(255,255,255,0.08);
+      --text-primary: #EFEFEF;     /* light text */
+      --text-secondary: #D2D2D2;   /* secondary */
+      --text-muted: #9A9A9A;
+      --border: rgba(255,255,255,0.12);
+
+      /* Heading accent (no gradients) */
+      --accent: #AA3FFF; /* YOYO 500 */
+
+      /* Type scale */
+      --fs-800: clamp(1.625rem, 1.6vw + 1rem, 2.25rem); /* H1 */
+      --fs-700: clamp(1.375rem, 1.2vw + 0.9rem, 1.75rem); /* H2 */
+      --fs-600: clamp(1.125rem, 0.8vw + 0.85rem, 1.35rem); /* H3 */
+      --fs-500: 1.0625rem; /* Lead */
+      --fs-400: 1rem;      /* Body */
+      --fs-300: 0.9375rem; /* Small */
+
+      /* Hard corners (no rounding) */
+      --radius-0: 0px;
+
+      /* 2.5D elevation */
+      --elev-1: 0 14px 30px rgba(0,0,0,0.55), 0 8px 16px rgba(0,0,0,0.35);
+      --bevel-top: inset 0 1px 0 rgba(255,255,255,0.14);
+      --bevel-bottom: inset 0 -1px 0 rgba(0,0,0,0.45);
+      --focus: 0 0 0 3px rgba(170,63,255,0.28), 0 0 0 6px rgba(170,63,255,0.12);
+    }
+
+    /* =============================
+       Base styles
+       ============================= */
+    *,*::before,*::after{ box-sizing: border-box; }
+    html,body{ height:100%; scrollbar-width: none; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-y: auto;
+    }
+    /* Hide scrollbars visually while keeping scroll */
+    body::-webkit-scrollbar{ width:0; height:0; }
+
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    :focus-visible{ outline: none; box-shadow: var(--focus); }
+
+    /* 3D background canvas */
+    #bg3d{ position: fixed; inset: 0; width:100%; height:100%; z-index: -1; pointer-events: none; }
+
+    /* Layout */
+    .wrap{ max-width: 980px; margin-inline: auto; padding: 2rem 1rem 6rem; }
+
+    /* Header (solid black, no leaks) */
+    header.site{ position: relative; border-bottom: 1px solid #000; background: #000; }
+    .site-inner{ display:flex; align-items:center; justify-content: space-between; gap: 1rem; padding: 1rem 1rem; }
+    .brand{ display:flex; align-items:center; gap:.9rem; }
+    .brand-badge{ width: 40px; height: 40px; background: var(--accent); box-shadow: var(--elev-1), var(--bevel-top), var(--bevel-bottom); }
+    .brand h1{ font-family: "Space Grotesk", Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; font-size: 1.15rem; margin:0; font-weight: 700; letter-spacing: .3px; color: #FBFBFB; }
+
+    /* Hero */
+    .hero{ padding: 2rem 0 1rem; display:grid; gap: 1rem; }
+    .title{ font-family: "Space Grotesk", Inter, system-ui; font-size: var(--fs-800); line-height:1.12; letter-spacing:.2px; margin:0; color: var(--accent); }
+    .subtitle{ color: var(--text-secondary); font-size: var(--fs-500); margin:0; }
+    .meta{ display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; color:var(--text-muted); font-size: var(--fs-300); }
+    .chip{ display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border:1px solid rgba(255,255,255,0.10); background: var(--surface); box-shadow: var(--bevel-top), var(--bevel-bottom); }
+
+    /* Section cards: WHITE TRANSPARENT GLASS effect + tuned border */
+    .card{ position: relative; background: var(--surface); border:1px solid rgba(255,255,255,0.10); border-radius: var(--radius-0); padding: 1.25rem 1.25rem; box-shadow: var(--elev-1), var(--bevel-top), var(--bevel-bottom); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); }
+    .card::after{ content: ""; position: absolute; inset: 0; pointer-events:none; border: 1px solid rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+    .card + .card{ margin-top: 1rem; }
+    .card h2, .card h3{ font-family: "Space Grotesk", Inter, system-ui; margin: 0 0 .6rem; line-height:1.22; color: var(--accent); }
+    .card h2{ font-size: var(--fs-700); }
+    .card h3{ font-size: var(--fs-600); }
+    .lead{ font-size: var(--fs-500); color: #FBFBFB; }
+    .muted{ color: var(--text-muted); }
+    ul,ol{ padding-left: 1.25rem; }
+    li{ margin: .35rem 0; }
+    .note{ border:1px solid rgba(255,255,255,0.10); padding: .9rem 1rem; background: var(--surface-2); box-shadow: var(--bevel-top), var(--bevel-bottom); color: #FBFBFB; backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%); }
+
+    footer{ margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: .95rem; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) { #bg3d { display:none; } }
+  </style>
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <header class="site">
+    <div class="site-inner wrap" style="padding-inline:1rem">
+      <div class="brand" aria-label="Brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <h1>NLeap Games - Terms & Conditions</h1>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero">
+      <h2 class="title">Terms & Conditions</h2>
+      <p class="subtitle">Applies to Android games and related services by NLeap Games.</p>
+      <div class="meta">
+        <span class="chip">Effective date: <strong>23 Oct 2025</strong></span>
+        <span class="chip">Country: <strong>India</strong></span>
+        <span class="chip">State: <strong>Gujarat</strong></span>
+      </div>
+    </section>
+
+    <article class="card" id="tos">
+      <h2>1) Eligibility & Accounts</h2>
+      <ol>
+        <li>You must be <strong>13+</strong> to use the Services. If you are under the age of majority in your region, a parent or guardian must review and accept these Terms for you.</li>
+        <li>Keep your account credentials secret. <strong>Buying, selling, sharing, or gifting accounts</strong> is not allowed and can lead to restrictions or termination.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>2) License to Use</h2>
+      <p>We grant you a <strong>personal, non-exclusive, non-transferable, revocable</strong> license to download and use one copy of each game for your personal, non-commercial use, subject to these Terms. All other rights are reserved by NLeap Games.</p>
+    </article>
+
+    <article class="card">
+      <h2>3) In-App Purchases, Payments, Refunds</h2>
+      <ol>
+        <li>Purchases made through <strong>Google Play</strong> are processed under Google's platform terms.</li>
+        <li><strong>Virtual items and currency</strong> are licensed, have no real-world cash value, are non-transferable, and are generally non-refundable except where required by law or platform policy.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>4) Ads, Analytics, and Third-Party Services</h2>
+      <p>Our games may show ads and use analytics, mediation, or attribution SDKs (for example, Google Mobile Ads - AdMob, Firebase Analytics, Unity LevelPlay or Unity Ads, GameAnalytics, Singular). These partners may process device identifiers, IP address, app interactions, and similar data to provide their services. See our <a href="#privacy">Privacy Policy</a> and each partner's policies for details.</p>
+    </article>
+
+    <article class="card">
+      <h2>5) Player Conduct</h2>
+      <ul>
+        <li>Do not use cheats, exploits, bots, or unauthorized third-party tools.</li>
+        <li>Do not reverse-engineer, decompile, or attempt to access source code.</li>
+        <li>Do not harass others or post illegal or infringing content.</li>
+        <li>Do not buy, sell, or share accounts or items outside the game.</li>
+        <li>Do not bypass regional, age, or platform settings.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>6) User-Generated Content (UGC)</h2>
+      <p>You retain ownership of your UGC, but grant NLeap Games a worldwide, royalty-free license to use, host, reproduce, modify, and display it in the Services, including for moderation and promotion inside the game. Do not submit illegal, infringing, hateful, or unsafe content. We may remove UGC or restrict features at our discretion.</p>
+    </article>
+
+    <article class="card">
+      <h2>7) Updates and Changes to the Services</h2>
+      <p>We may provide patches, balance changes, or new features. Some updates may be required to continue using the Services. Features or titles may be suspended or discontinued for legal, safety, or technical reasons.</p>
+    </article>
+
+    <article class="card">
+      <h2>8) Suspension and Termination</h2>
+      <p>We may suspend or terminate access if you violate these Terms, the law, or platform rules, or if needed to protect the Services or the community. You can stop using the Services at any time.</p>
+    </article>
+
+    <article class="card">
+      <h2>9) Intellectual Property</h2>
+      <p>The Services, including software, art, logos, text, sounds, effects, and virtual items, are protected by copyright, trademark, and other laws. Third-party names or logos are property of their owners and used under license or fair use.</p>
+    </article>
+
+    <article class="card">
+      <h2>10) Third-Party Links and Stores</h2>
+      <p>Links to third-party websites or services, including ads, are provided "as is." We are not responsible for their content, policies, or practices. Purchases made through Google Play are governed by Google terms.</p>
+    </article>
+
+    <article class="card">
+      <h2>11) Children's Safety</h2>
+      <p>Our games are <strong>not directed to children under 13</strong> and do not knowingly collect personal data from children without appropriate consent. Parents or guardians who believe a child has provided data should contact <a href="mailto:nleap.games@gmail.com">nleap.games@gmail.com</a>.</p>
+    </article>
+
+    <article class="card">
+      <h2>12) Health and Safety Notice</h2>
+      <p>Take regular breaks and stop playing if you feel discomfort. A small percentage of people may experience motion sickness or photosensitive effects. Consult a doctor if necessary.</p>
+    </article>
+
+    <article class="card">
+      <h2>13) Disclaimers</h2>
+      <p>THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE." TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.</p>
+    </article>
+
+    <article class="card">
+      <h2>14) Limitation of Liability</h2>
+      <p>To the extent permitted by law, NLeap Games will not be liable for indirect, incidental, special, consequential, or exemplary damages, or loss of data, revenue, or profits, arising from your use of the Services. Our total liability for any claim will not exceed the amount you paid for the Services in the three (3) months before the claim, or USD $10 if none was paid.</p>
+    </article>
+
+    <article class="card">
+      <h2>15) Indemnity</h2>
+      <p>You agree to indemnify and hold harmless NLeap Games and its affiliates from claims, damages, losses, and expenses, including reasonable legal fees, arising from your breach of these Terms or misuse of the Services.</p>
+    </article>
+
+    <article class="card">
+      <h2>16) Governing Law and Venue</h2>
+      <p>These Terms are governed by the laws of India. Courts located in Gujarat, India have exclusive jurisdiction over disputes, unless mandatory local law provides otherwise.</p>
+    </article>
+
+    <article class="card">
+      <h2>17) Changes to These Terms</h2>
+      <p>We may change these Terms when we update our Services or to reflect legal or platform requirements. If a change is material, we will post a notice in-app or on our website and update the Effective date. Continued use after changes means you accept the new Terms.</p>
+    </article>
+
+    <article class="card" id="contact">
+      <h2>18) Contact and Grievance Contact (India - DPDP)</h2>
+      <p><strong>Email:</strong> <a href="mailto:nleap.games@gmail.com">nleap.games@gmail.com</a></p>
+      <p><strong>Grievance Contact (DPDP):</strong> NLeap Games - we provide a readily available means of grievance redressal. If you have a privacy complaint or request, email us and we will respond within the timelines prescribed by Indian law.</p>
+    </article>
+
+    <footer>
+      <p>© <span id="year"></span> NLeap Games. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Galaxy background: infinite starfield using THREE.Points + procedural nebula sprites -->
+  <script type="module">
+  (async () => {
+    const m = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (m.matches) return;
+
+    const cdns = [
+      'https://unpkg.com/three@0.180.0/build/three.module.js',
+      'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'
+    ];
+    let THREE;
+    for (const url of cdns) { try { THREE = await import(url); break; } catch (e) {} }
+    if (!THREE) { console.warn('Three.js failed to load, skipping background.'); return; }
+
+    const canvas = document.getElementById('bg3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 2, 0.1, 200);
+    camera.position.set(0, 0, 6);
+
+    // Starfield params
+    const mobile = window.innerWidth < 768;
+    const COUNT_NEAR = mobile ? 800 : 1600;
+    const COUNT_FAR  = mobile ? 1200 : 2400;
+    const FIELD = { x: 28, y: 16, zNear: -2, zFar: -160 }; // z negative is deep space
+
+    // Helper to create a circular sprite texture (soft round point)
+    function makeStarTexture(size = 128, inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)'){
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const r = size/2;
+      const grd = g.createRadialGradient(r, r, r*0.05, r, r, r);
+      grd.addColorStop(0, inner);
+      grd.addColorStop(1, outer);
+      g.fillStyle = grd;
+      g.beginPath(); g.arc(r, r, r, 0, Math.PI*2); g.fill();
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // Create points layer
+    function makeStars(count, spread, size, speedMin, speedMax){
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+      for (let i = 0; i < count; i++){
+        positions[i*3+0] = (Math.random()*2 - 1) * spread.x;
+        positions[i*3+1] = (Math.random()*2 - 1) * spread.y;
+        positions[i*3+2] = spread.zFar + Math.random() * (spread.zNear - spread.zFar); // negative depth
+        speeds[i] = speedMin + Math.random() * (speedMax - speedMin);
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('speed', new THREE.BufferAttribute(speeds, 1));
+
+      const mat = new THREE.PointsMaterial({
+        size, map: makeStarTexture(128), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        color: 0xffffff
+      });
+      const points = new THREE.Points(geo, mat);
+      points.userData = { spread };
+      return points;
+    }
+
+    const nearStars = makeStars(COUNT_NEAR, { x: FIELD.x, y: FIELD.y, zNear: FIELD.zNear, zFar: FIELD.zFar }, 0.06, 0.030, 0.060);
+    const farStars  = makeStars(COUNT_FAR,  { x: FIELD.x, y: FIELD.y, zNear: FIELD.zNear, zFar: FIELD.zFar }, 0.04, 0.010, 0.025);
+    scene.add(farStars); scene.add(nearStars);
+
+    // Procedural nebula sprites using CRED-like palette (purple, pink, lime)
+    const NEBULA_COLORS = ['rgba(170,63,255,0.28)', 'rgba(255,123,154,0.22)', 'rgba(229,254,64,0.14)'];
+    function makeNebulaTexture(size = 256, color = 'rgba(170,63,255,0.28)'){
+      const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+      const r = size/2; const grd = g.createRadialGradient(r, r, r*0.1, r, r, r);
+      grd.addColorStop(0, color);
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grd; g.fillRect(0,0,size,size);
+      const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4; return tex;
+    }
+    const nebulaGroup = new THREE.Group(); scene.add(nebulaGroup);
+    for (let i = 0; i < 6; i++){
+      const tex = makeNebulaTexture(512, NEBULA_COLORS[i % NEBULA_COLORS.length]);
+      const mat = new THREE.SpriteMaterial({ map: tex, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      const spr = new THREE.Sprite(mat);
+      spr.position.set((Math.random()*2-1)*FIELD.x*0.7, (Math.random()*2-1)*FIELD.y*0.7, FIELD.zFar + Math.random()*(FIELD.zNear - FIELD.zFar));
+      const s = Math.random()*8 + 6; spr.scale.set(s, s, s);
+      spr.userData = { dz: 0.004 + Math.random()*0.006, sway: Math.random()*Math.PI*2, swayAmp: 0.5 + Math.random()*0.8 };
+      nebulaGroup.add(spr);
+    }
+
+    function resize(){
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+
+    // Pointer parallax
+    let targetX = 0, targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = (e.clientY / window.innerHeight) * 2 - 1;
+      targetX = x * 0.7; targetY = -y * 0.4;
+    }, { passive: true });
+
+    let t = 0;
+    function animate(){
+      t += 0.016;
+      camera.position.x += (targetX - camera.position.x) * 0.06;
+      camera.position.y += (targetY - camera.position.y) * 0.06;
+      camera.lookAt(0,0,-10);
+
+      // Update stars for infinite loop (move toward camera and wrap to far Z)
+      [farStars, nearStars].forEach(points => {
+        const pos = points.geometry.attributes.position;
+        const spd = points.geometry.attributes.speed;
+        const { zNear, zFar, x, y } = points.userData.spread;
+        for (let i = 0; i < spd.count; i++){
+          const idx = i * 3;
+          let z = pos.array[idx+2];
+          z += spd.array[i];
+          if (z > zNear){ // passed camera - wrap back
+            z = zFar + Math.random() * (zNear - zFar);
+            pos.array[idx+0] = (Math.random()*2 - 1) * x;
+            pos.array[idx+1] = (Math.random()*2 - 1) * y;
+          }
+          pos.array[idx+2] = z;
+        }
+        pos.needsUpdate = true;
+      });
+
+      // Nebula drift and loop
+      nebulaGroup.children.forEach(spr => {
+        spr.position.z += spr.userData.dz;
+        spr.position.x += Math.sin(t + spr.userData.sway) * 0.004 * spr.userData.swayAmp;
+        spr.position.y += Math.cos(t*0.8 + spr.userData.sway) * 0.003 * spr.userData.swayAmp;
+        if (spr.position.z > FIELD.zNear) {
+          spr.position.z = FIELD.zFar + Math.random()*(FIELD.zNear - FIELD.zFar);
+          spr.position.x = (Math.random()*2-1)*FIELD.x*0.7;
+          spr.position.y = (Math.random()*2-1)*FIELD.y*0.7;
+        }
+      });
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+  })();
+  </script>
+
+  <script>
+    // Year footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms & Conditions — NLeap Games",
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "NLeap Games" },
+    "about": "Terms & Conditions for Android games by NLeap Games (India, Gujarat)",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NLeap Games",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support / grievance contact",
+        "email": "nleap.games@gmail.com"
+      }
+    }
+  }
+  </script>
+</body>
+</html>
